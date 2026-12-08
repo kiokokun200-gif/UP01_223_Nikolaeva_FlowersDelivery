@@ -50,7 +50,7 @@
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right">
                                     <Button x:Name="BtnComplaintReview" ToolTip="Пожаловаться на отзыв" Content="⚠" FontSize="10" BorderThickness="0" Height="30" Click="BtnComplaintReview_Click"/>
-                                    <Button x:Name="BtnFrozeReview" Visibility="{Binding VisIsAdmin}" Content="Заморозить"  Click="BtnFrozeReview_Click"   />
+                                    
                                     <TextBlock  HorizontalAlignment="Right" Text="{Binding Rating, StringFormat={}★{0}}"/>
                                 </StackPanel>
                                 <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding Comment}"/>

@@ -18,6 +18,7 @@
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="auto"/>
         </Grid.ColumnDefinitions>
+       
 
         <StackPanel Orientation="Horizontal" Grid.Column="0">
             <TextBlock Text="⌕" FontSize="20" Margin="10 10"/>

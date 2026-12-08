@@ -9,5 +9,7 @@ namespace UP01_223_Nikolaeva.Model
     public static class UserData
     {
         public static User CurrentUser { get; set; } 
+
+        public static AvailabilityAddress selectedAddress { get; set; }
     }
 }

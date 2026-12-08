@@ -54,7 +54,7 @@
         <TextBlock Grid.Column="0" Grid.Row="8" Text="Содержимое заказа: " Margin="0 5 10 5"/>
         <TextBox Grid.Column="1"  Grid.Row="8" Width="200" HorizontalScrollBarVisibility="Visible" Text="{Binding GoodsInOrder}"  HorizontalAlignment="Left" IsReadOnly="True"  Margin="0 5 0 5"/>
 
-        <Button x:Name="BtnSave" Content="Сохранить" Grid.ColumnSpan="2" Grid.Row="9" Width="150" Margin="10" Click="BtnSave_Click"/>
+        <Button x:Name="BtnSave" Content="Сохранить" Grid.ColumnSpan="2" Grid.Row="9" Width="150" Margin="10" Click="BtnSave_Click" Style="{DynamicResource RoundedButtonStyle}"/>
 
     </Grid>
 </Window>
