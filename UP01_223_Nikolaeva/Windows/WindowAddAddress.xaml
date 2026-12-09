@@ -27,18 +27,22 @@
                     <ColumnDefinition Width="10"/>
                     <ColumnDefinition Width="0.9*"/>
                 </Grid.ColumnDefinitions>
-
                 <ComboBox x:Name="CityComboBox" Grid.Column="0" Height="44" FontSize="14"
-                          SelectionChanged="CityComboBox_SelectionChanged"
-                          VerticalContentAlignment="Center" Padding="12,0"/>
+          IsEditable="True"
+          SelectionChanged="CityComboBox_SelectionChanged"
+          VerticalContentAlignment="Center" Padding="12,0"/>
 
+                <!-- Улица заблокирована, пока не выбран город -->
                 <ComboBox x:Name="StreetComboBox" Grid.Column="2" Height="44" FontSize="14"
-                          SelectionChanged="StreetComboBox_SelectionChanged"
-                          VerticalContentAlignment="Center" Padding="12,0"/>
+          IsEnabled="False" IsEditable="True"
+          SelectionChanged="StreetComboBox_SelectionChanged"
+          VerticalContentAlignment="Center" Padding="12,0"/>
 
+                <!-- Дом заблокирован, пока не выбрана улица -->
                 <ComboBox x:Name="HouseComboBox" Grid.Column="4" Height="44" FontSize="14"
-                          DisplayMemberPath="House" SelectedValuePath="ID"
-                          VerticalContentAlignment="Center" Padding="12,0"/>
+          IsEnabled="False" IsEditable="True"
+          DisplayMemberPath="House" SelectedValuePath="ID"
+          VerticalContentAlignment="Center" Padding="12,0"/>
             </Grid>
 
             <!-- Поля для таблицы DeliveryAddress (со встроенными подсказками через Tag) -->

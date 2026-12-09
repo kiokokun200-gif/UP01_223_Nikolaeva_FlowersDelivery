@@ -29,6 +29,7 @@
             </Grid>
             <ComboBox x:Name="ComboBoxSort" Width="150" Height="30" SelectedIndex="0" Foreground="Black" SelectionChanged="ComboBoxSort_SelectionChanged"/>
             <ComboBox x:Name="ComboBoxFiltr" Margin="10 0" Width="150" Height="30" SelectedIndex="0" SelectionChanged="ComboBoxFiltr_SelectionChanged"/>
+            
         </StackPanel>
 
 
