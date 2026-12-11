@@ -13,10 +13,10 @@ namespace UP01_223_Nikolaeva.Model
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class KursovayaEntities : DbContext
+    public partial class KursovayaEntities1 : DbContext
     {
-        public KursovayaEntities()
-            : base("name=KursovayaEntities")
+        public KursovayaEntities1()
+            : base("name=KursovayaEntities1")
         {
         }
     
@@ -26,10 +26,12 @@ namespace UP01_223_Nikolaeva.Model
         }
     
         public virtual DbSet<AvailabilityAddress> AvailabilityAddress { get; set; }
+        public virtual DbSet<Cart> Cart { get; set; }
         public virtual DbSet<DeliveryAddress> DeliveryAddress { get; set; }
         public virtual DbSet<Good> Good { get; set; }
         public virtual DbSet<GoodAvailableAddress> GoodAvailableAddress { get; set; }
         public virtual DbSet<GoodCategory> GoodCategory { get; set; }
+        public virtual DbSet<GoodInCart> GoodInCart { get; set; }
         public virtual DbSet<Order> Order { get; set; }
         public virtual DbSet<OrderGood> OrderGood { get; set; }
         public virtual DbSet<OrderStatus> OrderStatus { get; set; }

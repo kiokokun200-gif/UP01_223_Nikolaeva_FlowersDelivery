@@ -4,24 +4,29 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="301becfafef14c99af4f249e9524e742" Name="Diagram1">
-        <EntityTypeShape EntityType="KursovayaModel.AvailabilityAddress" Width="1.5" PointX="0.75" PointY="3.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="KursovayaModel.DeliveryAddress" Width="1.5" PointX="3" PointY="3.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="KursovayaModel.Good" Width="1.5" PointX="0.75" PointY="7.5" IsExpanded="true" />
+      <Diagram DiagramId="5b235480e2ed41eea51b0ea9fb945ed6" Name="Diagram1">
+        <EntityTypeShape EntityType="KursovayaModel.AvailabilityAddress" Width="1.5" PointX="0.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="KursovayaModel.Cart" Width="1.5" PointX="1.75" PointY="22.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="KursovayaModel.DeliveryAddress" Width="1.5" PointX="3" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="KursovayaModel.Good" Width="1.5" PointX="0.75" PointY="8" IsExpanded="true" />
         <EntityTypeShape EntityType="KursovayaModel.GoodAvailableAddress" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="KursovayaModel.GoodCategory" Width="1.5" PointX="1.5" PointY="12.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="KursovayaModel.Order" Width="1.5" PointX="5.25" PointY="2.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="KursovayaModel.OrderGood" Width="1.5" PointX="7.5" PointY="3.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="KursovayaModel.OrderStatus" Width="1.5" PointX="3" PointY="6.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="KursovayaModel.PaymentMethod" Width="1.5" PointX="3" PointY="9.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="KursovayaModel.Review" Width="1.5" PointX="5.25" PointY="11.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="KursovayaModel.User" Width="1.5" PointX="3" PointY="14.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="KursovayaModel.UserRole" Width="1.5" PointX="0.75" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="KursovayaModel.GoodCategory" Width="1.5" PointX="1.5" PointY="12.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="KursovayaModel.GoodInCart" Width="1.5" PointX="4" PointY="10.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="KursovayaModel.Order" Width="1.5" PointX="5.25" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="KursovayaModel.OrderGood" Width="1.5" PointX="7.5" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="KursovayaModel.OrderStatus" Width="1.5" PointX="3" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="KursovayaModel.PaymentMethod" Width="1.5" PointX="3" PointY="15.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="KursovayaModel.Review" Width="1.5" PointX="5.25" PointY="13.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="KursovayaModel.User" Width="1.5" PointX="3" PointY="18" IsExpanded="true" />
+        <EntityTypeShape EntityType="KursovayaModel.UserRole" Width="1.5" PointX="0.75" PointY="19" IsExpanded="true" />
         <AssociationConnector Association="KursovayaModel.FK_DeliveryAddress_AvailabilityAddress" ManuallyRouted="false" />
         <AssociationConnector Association="KursovayaModel.FK_GoodAvailableAddress_AvailabilityAddress" ManuallyRouted="false" />
+        <AssociationConnector Association="KursovayaModel.FK_Cart_User" ManuallyRouted="false" />
+        <AssociationConnector Association="KursovayaModel.FK_GoodInCart_Cart" ManuallyRouted="false" />
         <AssociationConnector Association="KursovayaModel.FK_Order_DeliveryAddress" ManuallyRouted="false" />
         <AssociationConnector Association="KursovayaModel.FK_Good_GoodCategory" ManuallyRouted="false" />
         <AssociationConnector Association="KursovayaModel.FK_GoodAvailableAddress_Good" ManuallyRouted="false" />
+        <AssociationConnector Association="KursovayaModel.FK_GoodInCart_Good" ManuallyRouted="false" />
         <AssociationConnector Association="KursovayaModel.FK_OrderGood_Good" ManuallyRouted="false" />
         <AssociationConnector Association="KursovayaModel.FK_Review_Good" ManuallyRouted="false" />
         <AssociationConnector Association="KursovayaModel.FK_Order_CourierUser" ManuallyRouted="false" />

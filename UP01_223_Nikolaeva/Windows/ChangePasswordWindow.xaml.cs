@@ -41,6 +41,11 @@ namespace UP01_223_Nikolaeva.Windows
                 MessageBox.Show("Новый пароль не совпадает");
                 return;
             }
+            else if(curretnPass == newPass)
+            {
+                MessageBox.Show("Старый и новый пароли совпадают");
+                return;
+            }
 
             else
             {
@@ -54,7 +59,7 @@ namespace UP01_223_Nikolaeva.Windows
                 else
                 {
                     string message;
-                    if(!PasswordChecker.CheckPassword(newPass, out message))
+                    if (!PasswordChecker.CheckPassword(newPass, out message))
                     {
                         MessageBox.Show(message);
                         return;
@@ -70,5 +75,11 @@ namespace UP01_223_Nikolaeva.Windows
             }
 
         }
+
+        private void BtnClose_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
+
     }
 }

@@ -39,8 +39,13 @@ namespace UP01_223_Nikolaeva
         {
             if (e.Content is Page page && !string.IsNullOrEmpty(page.Title))
                 this.Title = page.Title;
-            bool isAuth = MainFrame.Content is Pages.AuthPage || MainFrame.Content is Pages.AccountPage;
+
+            bool isAuth = MainFrame.Content is Pages.AuthPage;
+            bool isAccount = MainFrame.Content is Pages.AccountPage;
             TopRightPanel.Visibility = isAuth ? Visibility.Collapsed : Visibility.Visible;
+
+            BtnAccount.Visibility = isAccount ? Visibility.Collapsed : Visibility.Visible;
+
             UpdateBackButton();
         }
         private void UpdateBackButton()

@@ -15,11 +15,10 @@ using System.Windows.Shapes;
 using UP01_223_Nikolaeva.Model;
 using UP01_223_Nikolaeva.Windows;
 
+
+
 namespace UP01_223_Nikolaeva.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для AccountPage.xaml
-    /// </summary>
     public partial class AccountPage : Page
     {
         public AccountPage()
@@ -30,23 +29,27 @@ namespace UP01_223_Nikolaeva.Pages
 
         private void BtnLogOut_Click(object sender, RoutedEventArgs e)
         {
-            MessageBoxResult res = MessageBox.Show("Хотите выйти из аккаунта?", "Подтверждение", MessageBoxButton.YesNo);
+            MessageBoxResult res = MessageBox.Show("Хотите выйти из аккаунта?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (res == MessageBoxResult.Yes)
             {
                 UserData.CurrentUser = null;
-                MessageBox.Show("Вы вышли из аккаунта");
+                UserData.SelectedAddress = null;
+                UserData.DeliveryAddress = null;
+
                 ThemeChanger.ApplyTheme(true);
                 NavigationService.Navigate(new AuthPage());
 
+                //while (NavigationService.CanGoBack)
+                //{
+                //    NavigationService.RemoveBackEntry();
+                //}
             }
-            else return;
         }
 
         private void BtnChangePassword_Click(object sender, RoutedEventArgs e)
         {
             var wind = new ChangePasswordWindow();
             wind.ShowDialog();
-
         }
     }
 }

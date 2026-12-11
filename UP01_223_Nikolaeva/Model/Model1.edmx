@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-    <Schema Namespace="Хранилище KursovayaModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="Хранилище KursovayaModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="AvailabilityAddress">
           <Key>
             <PropertyRef Name="ID" />
@@ -13,6 +13,14 @@
           <Property Name="City" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="Street" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="House" Type="nvarchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Cart">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserID" Type="int" Nullable="false" />
+          <Property Name="Updated_at" Type="datetime" Nullable="false" />
         </EntityType>
         <EntityType Name="DeliveryAddress">
           <Key>
@@ -34,6 +42,7 @@
           <Property Name="CategoryID" Type="int" Nullable="false" />
           <Property Name="ImagePath" Type="nvarchar" MaxLength="200" Nullable="false" />
           <Property Name="Rating" Type="decimal" Precision="3" Scale="2" />
+          <Property Name="Description" Type="nvarchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="GoodAvailableAddress">
           <Key>
@@ -50,6 +59,15 @@
           </Key>
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GoodInCart">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CartID" Type="int" Nullable="false" />
+          <Property Name="GoodID" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="Order">
           <Key>
@@ -120,6 +138,18 @@
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
         </EntityType>
+        <Association Name="FK_Cart_User">
+          <End Role="User" Type="Self.User" Multiplicity="1" />
+          <End Role="Cart" Type="Self.Cart" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Cart">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_DeliveryAddress_AvailabilityAddress">
           <End Role="AvailabilityAddress" Type="Self.AvailabilityAddress" Multiplicity="1" />
           <End Role="DeliveryAddress" Type="Self.DeliveryAddress" Multiplicity="*" />
@@ -145,7 +175,9 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_GoodAvailableAddress_AvailabilityAddress">
-          <End Role="AvailabilityAddress" Type="Self.AvailabilityAddress" Multiplicity="1" />
+          <End Role="AvailabilityAddress" Type="Self.AvailabilityAddress" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="GoodAvailableAddress" Type="Self.GoodAvailableAddress" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="AvailabilityAddress">
@@ -157,13 +189,39 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_GoodAvailableAddress_Good">
-          <End Role="Good" Type="Self.Good" Multiplicity="1" />
+          <End Role="Good" Type="Self.Good" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="GoodAvailableAddress" Type="Self.GoodAvailableAddress" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Good">
               <PropertyRef Name="ID" />
             </Principal>
             <Dependent Role="GoodAvailableAddress">
+              <PropertyRef Name="GoodID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodInCart_Cart">
+          <End Role="Cart" Type="Self.Cart" Multiplicity="1" />
+          <End Role="GoodInCart" Type="Self.GoodInCart" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Cart">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GoodInCart">
+              <PropertyRef Name="CartID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodInCart_Good">
+          <End Role="Good" Type="Self.Good" Multiplicity="1" />
+          <End Role="GoodInCart" Type="Self.GoodInCart" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Good">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GoodInCart">
               <PropertyRef Name="GoodID" />
             </Dependent>
           </ReferentialConstraint>
@@ -241,7 +299,9 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_OrderGood_Good">
-          <End Role="Good" Type="Self.Good" Multiplicity="1" />
+          <End Role="Good" Type="Self.Good" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="OrderGood" Type="Self.OrderGood" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Good">
@@ -253,7 +313,9 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_OrderGood_Order">
-          <End Role="Order" Type="Self.Order" Multiplicity="1" />
+          <End Role="Order" Type="Self.Order" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="OrderGood" Type="Self.OrderGood" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Order">
@@ -277,7 +339,9 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Review_Good">
-          <End Role="Good" Type="Self.Good" Multiplicity="1" />
+          <End Role="Good" Type="Self.Good" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="Review" Type="Self.Review" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Good">
@@ -302,10 +366,12 @@
         </Association>
         <EntityContainer Name="Хранилище KursovayaModelContainer">
           <EntitySet Name="AvailabilityAddress" EntityType="Self.AvailabilityAddress" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Cart" EntityType="Self.Cart" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryAddress" EntityType="Self.DeliveryAddress" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Good" EntityType="Self.Good" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="GoodAvailableAddress" EntityType="Self.GoodAvailableAddress" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="GoodCategory" EntityType="Self.GoodCategory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GoodInCart" EntityType="Self.GoodInCart" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Order" EntityType="Self.Order" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OrderGood" EntityType="Self.OrderGood" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OrderStatus" EntityType="Self.OrderStatus" Schema="dbo" store:Type="Tables" />
@@ -313,6 +379,10 @@
           <EntitySet Name="Review" EntityType="Self.Review" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="User" EntityType="Self.User" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserRole" EntityType="Self.UserRole" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Cart_User" Association="Self.FK_Cart_User">
+            <End Role="User" EntitySet="User" />
+            <End Role="Cart" EntitySet="Cart" />
+          </AssociationSet>
           <AssociationSet Name="FK_DeliveryAddress_AvailabilityAddress" Association="Self.FK_DeliveryAddress_AvailabilityAddress">
             <End Role="AvailabilityAddress" EntitySet="AvailabilityAddress" />
             <End Role="DeliveryAddress" EntitySet="DeliveryAddress" />
@@ -328,6 +398,14 @@
           <AssociationSet Name="FK_GoodAvailableAddress_Good" Association="Self.FK_GoodAvailableAddress_Good">
             <End Role="Good" EntitySet="Good" />
             <End Role="GoodAvailableAddress" EntitySet="GoodAvailableAddress" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodInCart_Cart" Association="Self.FK_GoodInCart_Cart">
+            <End Role="Cart" EntitySet="Cart" />
+            <End Role="GoodInCart" EntitySet="GoodInCart" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodInCart_Good" Association="Self.FK_GoodInCart_Good">
+            <End Role="Good" EntitySet="Good" />
+            <End Role="GoodInCart" EntitySet="GoodInCart" />
           </AssociationSet>
           <AssociationSet Name="FK_Order_CourierUser" Association="Self.FK_Order_CourierUser">
             <End Role="User" EntitySet="User" />
@@ -374,7 +452,8 @@
             <End Role="User" EntitySet="User" />
           </AssociationSet>
         </EntityContainer>
-      </Schema></edmx:StorageModels>
+      </Schema>
+    </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="KursovayaModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -388,6 +467,16 @@
           <Property Name="House" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="DeliveryAddress" Relationship="Self.FK_DeliveryAddress_AvailabilityAddress" FromRole="AvailabilityAddress" ToRole="DeliveryAddress" />
           <NavigationProperty Name="GoodAvailableAddress" Relationship="Self.FK_GoodAvailableAddress_AvailabilityAddress" FromRole="AvailabilityAddress" ToRole="GoodAvailableAddress" />
+        </EntityType>
+        <EntityType Name="Cart">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserID" Type="Int32" Nullable="false" />
+          <Property Name="Updated_at" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="User" Relationship="Self.FK_Cart_User" FromRole="Cart" ToRole="User" />
+          <NavigationProperty Name="GoodInCart" Relationship="Self.FK_GoodInCart_Cart" FromRole="Cart" ToRole="GoodInCart" />
         </EntityType>
         <EntityType Name="DeliveryAddress">
           <Key>
@@ -411,8 +500,10 @@
           <Property Name="CategoryID" Type="Int32" Nullable="false" />
           <Property Name="ImagePath" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Rating" Type="Decimal" Precision="3" Scale="2" />
+          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="GoodCategory" Relationship="Self.FK_Good_GoodCategory" FromRole="Good" ToRole="GoodCategory" />
           <NavigationProperty Name="GoodAvailableAddress" Relationship="Self.FK_GoodAvailableAddress_Good" FromRole="Good" ToRole="GoodAvailableAddress" />
+          <NavigationProperty Name="GoodInCart" Relationship="Self.FK_GoodInCart_Good" FromRole="Good" ToRole="GoodInCart" />
           <NavigationProperty Name="OrderGood" Relationship="Self.FK_OrderGood_Good" FromRole="Good" ToRole="OrderGood" />
           <NavigationProperty Name="Review" Relationship="Self.FK_Review_Good" FromRole="Good" ToRole="Review" />
         </EntityType>
@@ -434,6 +525,17 @@
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="Good" Relationship="Self.FK_Good_GoodCategory" FromRole="GoodCategory" ToRole="Good" />
+        </EntityType>
+        <EntityType Name="GoodInCart">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CartID" Type="Int32" Nullable="false" />
+          <Property Name="GoodID" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Cart" Relationship="Self.FK_GoodInCart_Cart" FromRole="GoodInCart" ToRole="Cart" />
+          <NavigationProperty Name="Good" Relationship="Self.FK_GoodInCart_Good" FromRole="GoodInCart" ToRole="Good" />
         </EntityType>
         <EntityType Name="Order">
           <Key>
@@ -507,13 +609,14 @@
           <Property Name="Password" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="RoleID" Type="Int32" Nullable="false" />
           <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Login" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="IsLightTheme" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Cart" Relationship="Self.FK_Cart_User" FromRole="User" ToRole="Cart" />
           <NavigationProperty Name="Order" Relationship="Self.FK_Order_CourierUser" FromRole="User" ToRole="Order" />
           <NavigationProperty Name="Order1" Relationship="Self.FK_Order_CustomerUser" FromRole="User" ToRole="Order" />
           <NavigationProperty Name="Order2" Relationship="Self.FK_Order_FloristUser" FromRole="User" ToRole="Order" />
           <NavigationProperty Name="Review" Relationship="Self.FK_Review_CustomerUser" FromRole="User" ToRole="Review" />
           <NavigationProperty Name="UserRole" Relationship="Self.FK_User_UserRole" FromRole="User" ToRole="UserRole" />
-          <Property Name="Login" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="IsLightTheme" Type="Boolean" Nullable="false" />
         </EntityType>
         <EntityType Name="UserRole">
           <Key>
@@ -536,7 +639,9 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_GoodAvailableAddress_AvailabilityAddress">
-          <End Role="AvailabilityAddress" Type="Self.AvailabilityAddress" Multiplicity="1" />
+          <End Role="AvailabilityAddress" Type="Self.AvailabilityAddress" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="GoodAvailableAddress" Type="Self.GoodAvailableAddress" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="AvailabilityAddress">
@@ -544,6 +649,30 @@
             </Principal>
             <Dependent Role="GoodAvailableAddress">
               <PropertyRef Name="AddressID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Cart_User">
+          <End Role="User" Type="Self.User" Multiplicity="1" />
+          <End Role="Cart" Type="Self.Cart" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Cart">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GoodInCart_Cart">
+          <End Role="Cart" Type="Self.Cart" Multiplicity="1" />
+          <End Role="GoodInCart" Type="Self.GoodInCart" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Cart">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GoodInCart">
+              <PropertyRef Name="CartID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -572,7 +701,9 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_GoodAvailableAddress_Good">
-          <End Role="Good" Type="Self.Good" Multiplicity="1" />
+          <End Role="Good" Type="Self.Good" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="GoodAvailableAddress" Type="Self.GoodAvailableAddress" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Good">
@@ -583,8 +714,22 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_OrderGood_Good">
+        <Association Name="FK_GoodInCart_Good">
           <End Role="Good" Type="Self.Good" Multiplicity="1" />
+          <End Role="GoodInCart" Type="Self.GoodInCart" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Good">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GoodInCart">
+              <PropertyRef Name="GoodID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderGood_Good">
+          <End Role="Good" Type="Self.Good" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="OrderGood" Type="Self.OrderGood" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Good">
@@ -596,7 +741,9 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Review_Good">
-          <End Role="Good" Type="Self.Good" Multiplicity="1" />
+          <End Role="Good" Type="Self.Good" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="Review" Type="Self.Review" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Good">
@@ -668,7 +815,9 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_OrderGood_Order">
-          <End Role="Order" Type="Self.Order" Multiplicity="1" />
+          <End Role="Order" Type="Self.Order" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="OrderGood" Type="Self.OrderGood" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Order">
@@ -703,12 +852,14 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="KursovayaEntities" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="KursovayaEntities1" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="AvailabilityAddress" EntityType="Self.AvailabilityAddress" />
+          <EntitySet Name="Cart" EntityType="Self.Cart" />
           <EntitySet Name="DeliveryAddress" EntityType="Self.DeliveryAddress" />
           <EntitySet Name="Good" EntityType="Self.Good" />
           <EntitySet Name="GoodAvailableAddress" EntityType="Self.GoodAvailableAddress" />
           <EntitySet Name="GoodCategory" EntityType="Self.GoodCategory" />
+          <EntitySet Name="GoodInCart" EntityType="Self.GoodInCart" />
           <EntitySet Name="Order" EntityType="Self.Order" />
           <EntitySet Name="OrderGood" EntityType="Self.OrderGood" />
           <EntitySet Name="OrderStatus" EntityType="Self.OrderStatus" />
@@ -724,6 +875,14 @@
             <End Role="AvailabilityAddress" EntitySet="AvailabilityAddress" />
             <End Role="GoodAvailableAddress" EntitySet="GoodAvailableAddress" />
           </AssociationSet>
+          <AssociationSet Name="FK_Cart_User" Association="Self.FK_Cart_User">
+            <End Role="User" EntitySet="User" />
+            <End Role="Cart" EntitySet="Cart" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodInCart_Cart" Association="Self.FK_GoodInCart_Cart">
+            <End Role="Cart" EntitySet="Cart" />
+            <End Role="GoodInCart" EntitySet="GoodInCart" />
+          </AssociationSet>
           <AssociationSet Name="FK_Order_DeliveryAddress" Association="Self.FK_Order_DeliveryAddress">
             <End Role="DeliveryAddress" EntitySet="DeliveryAddress" />
             <End Role="Order" EntitySet="Order" />
@@ -735,6 +894,10 @@
           <AssociationSet Name="FK_GoodAvailableAddress_Good" Association="Self.FK_GoodAvailableAddress_Good">
             <End Role="Good" EntitySet="Good" />
             <End Role="GoodAvailableAddress" EntitySet="GoodAvailableAddress" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GoodInCart_Good" Association="Self.FK_GoodInCart_Good">
+            <End Role="Good" EntitySet="Good" />
+            <End Role="GoodInCart" EntitySet="GoodInCart" />
           </AssociationSet>
           <AssociationSet Name="FK_OrderGood_Good" Association="Self.FK_OrderGood_Good">
             <End Role="Good" EntitySet="Good" />
@@ -782,7 +945,7 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="Хранилище KursovayaModelContainer" CdmEntityContainer="KursovayaEntities">
+        <EntityContainerMapping StorageEntityContainer="Хранилище KursovayaModelContainer" CdmEntityContainer="KursovayaEntities1">
           <EntitySetMapping Name="AvailabilityAddress">
             <EntityTypeMapping TypeName="KursovayaModel.AvailabilityAddress">
               <MappingFragment StoreEntitySet="AvailabilityAddress">
@@ -790,6 +953,15 @@
                 <ScalarProperty Name="City" ColumnName="City" />
                 <ScalarProperty Name="Street" ColumnName="Street" />
                 <ScalarProperty Name="House" ColumnName="House" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Cart">
+            <EntityTypeMapping TypeName="KursovayaModel.Cart">
+              <MappingFragment StoreEntitySet="Cart">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="Updated_at" ColumnName="Updated_at" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -813,6 +985,7 @@
                 <ScalarProperty Name="CategoryID" ColumnName="CategoryID" />
                 <ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
                 <ScalarProperty Name="Rating" ColumnName="Rating" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -831,6 +1004,16 @@
               <MappingFragment StoreEntitySet="GoodCategory">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GoodInCart">
+            <EntityTypeMapping TypeName="KursovayaModel.GoodInCart">
+              <MappingFragment StoreEntitySet="GoodInCart">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="CartID" ColumnName="CartID" />
+                <ScalarProperty Name="GoodID" ColumnName="GoodID" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -891,14 +1074,14 @@
           <EntitySetMapping Name="User">
             <EntityTypeMapping TypeName="KursovayaModel.User">
               <MappingFragment StoreEntitySet="User">
-                <ScalarProperty Name="IsLightTheme" ColumnName="IsLightTheme" />
-                <ScalarProperty Name="Login" ColumnName="Login" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="Email" ColumnName="Email" />
                 <ScalarProperty Name="Password" ColumnName="Password" />
                 <ScalarProperty Name="RoleID" ColumnName="RoleID" />
                 <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="IsLightTheme" ColumnName="IsLightTheme" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

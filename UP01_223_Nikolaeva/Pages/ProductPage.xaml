@@ -8,58 +8,128 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="ProductPage">
 
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="auto"/>
-            <ColumnDefinition Width="*"/>
-        </Grid.ColumnDefinitions>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="25">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="340"/>
+                <ColumnDefinition Width="25"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-        <Grid Grid.Column="0" Margin="0 0 30 0">
-            <TextBlock Text="{Binding Rating}" FontSize="30" HorizontalAlignment="Right"/>
-            <Image Grid.Column="0" VerticalAlignment="Center" Height="300" Width="300" Source="{Binding ImagePath}"/>
-            
-        </Grid>
+            <!-- ЛЕВАЯ КОЛОНКА: Фото товара и рейтинг -->
+            <Border Grid.Column="0" Style="{StaticResource WhiteCardBorderStyle}" VerticalAlignment="Top">
+                <Grid Background="Transparent">
+                    <Image Height="290" Width="290" Stretch="Uniform" Source="{Binding ImagePath}"/>
 
+                    <Border Background="#FFFFF5F7" CornerRadius="10" Padding="10,5"
+                        HorizontalAlignment="Right" VerticalAlignment="Top">
+                        <TextBlock Text="{Binding Rating, StringFormat={}★ {0:0.#}, TargetNullValue='★ Нет оценок'}" 
+                                FontSize="15" FontWeight="Bold" Foreground="#FFBA00"/>
+                    </Border>
+                </Grid>
+            </Border>
 
-        <StackPanel Grid.Column="1">
-            <TextBlock Text="{Binding Name}" FontSize="30"/>
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="{Binding Price, StringFormat={}{0:F2} P}" Margin="0 0 10 0" />
-             
-            </StackPanel>
-            <TextBlock Text="{Binding GoodCategory.Name, StringFormat=Категория: {0}}" FontSize="20"/>
-            <TextBlock Text="{Binding Description, StringFormat=Описание: {0}}" FontSize="20"/> <!--добавить в бд-->
-            <ListBox x:Name="ListBoxReview" d:ItemsSource="{d:SampleData ItemCount=5}" HorizontalContentAlignment="Stretch">
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <Border BorderBrush="LightPink" BorderThickness="1" CornerRadius="5">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="auto"/>
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="auto"/>
-                                    <RowDefinition Height="auto"/>
-                                </Grid.RowDefinitions>
-
-                                <StackPanel Grid.Row="0" Grid.Column="0">
-                                    <TextBlock Text="{Binding User.Name}"  FontSize="14" FontWeight="Bold"/>
-                                    <TextBlock Text="{Binding Date, StringFormat=dd MMMM yyyy}" FontSize="14"/>
-
-                                </StackPanel>
-                                <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right">
-                                    <Button x:Name="BtnComplaintReview" ToolTip="Пожаловаться на отзыв" Content="⚠" FontSize="10" BorderThickness="0" Height="30" Click="BtnComplaintReview_Click"/>
-                                    
-                                    <TextBlock  HorizontalAlignment="Right" Text="{Binding Rating, StringFormat={}★{0}}"/>
-                                </StackPanel>
-                                <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding Comment}"/>
-
-                            </Grid>
+            <!-- ПРАВАЯ КОЛОНКА: Информация, корзина и отзывы -->
+            <StackPanel Grid.Column="2">
+                <!-- Карточка с описанием и кнопкой покупки -->
+                <Border Style="{StaticResource WhiteCardBorderStyle}" Margin="0,0,0,20">
+                    <StackPanel>
+                        <Border Background="#FFFFE8EC" CornerRadius="8" Padding="10,4" HorizontalAlignment="Left" Margin="0,0,0,10">
+                            <TextBlock Text="{Binding GoodCategory.Name}" FontSize="13" FontWeight="Bold" Foreground="#FFFF7B8E"/>
                         </Border>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
-        </StackPanel>
-    </Grid>
+
+                        <TextBlock Text="{Binding Name}" FontSize="28" FontWeight="Bold" Foreground="#1A1A1A" TextWrapping="Wrap" Margin="0,0,0,8"/>
+
+                        <TextBlock Text="{Binding Price, StringFormat={}{0:F2} ₽}" FontSize="24" FontWeight="Bold" Foreground="#FFFF7B8E" Margin="0,0,0,12"/>
+
+                        <TextBlock x:Name="TxtBlockDescription" Text="{Binding Description}" FontSize="15" Foreground="#555555" 
+                                TextWrapping="Wrap" Margin="0,0,0,16"/>
+
+                        <TextBlock x:Name="TxtBlockStock" FontSize="13" Foreground="#888888" Margin="0,0,0,14"/>
+
+                        <Button x:Name="BtnAddToCart" Content="Добавить в корзину" Width="220" Height="44" FontSize="15"
+                            HorizontalAlignment="Left" Style="{StaticResource RoundedButtonStyle}"
+                            Click="BtnAddToCart_Click"/>
+
+                        <StackPanel x:Name="StackCartQuantity" Orientation="Horizontal" Visibility="Collapsed">
+                            <Button x:Name="BtnMinus" Content="-" Width="40" Height="40" FontSize="18"
+                                Style="{StaticResource RoundedButtonStyle}" Click="BtnMinus_Click"/>
+                            <TextBlock x:Name="TxtBlockQuantity" Text="1" FontSize="18" FontWeight="Bold"
+                                    VerticalAlignment="Center" Margin="18,0"/>
+                            <Button x:Name="BtnPlus" Content="+" Width="40" Height="40" FontSize="18"
+                                Style="{StaticResource RoundedButtonStyle}" Click="BtnPlus_Click"/>
+                            <TextBlock Text="В корзине" FontSize="14" Foreground="#888888" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Блок отзывов -->
+                <Border Style="{StaticResource WhiteCardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Отзывы покупателей" FontSize="20" FontWeight="Bold" Foreground="#1A1A1A" Margin="0,0,0,14"/>
+
+                        <!-- Форма добавления отзыва (показывается только тем, кто купил товар и ещё не оставлял отзыв) -->
+                        <Border x:Name="BorderAddReview" Background="#FFF9FA" CornerRadius="14" Padding="16" Margin="0,0,0,16" Visibility="Collapsed">
+                            <StackPanel>
+                                <TextBlock Text="Оцените товар" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <TextBlock Text="Оценка:" VerticalAlignment="Center" Margin="0,0,10,0" FontSize="14"/>
+                                    <ComboBox x:Name="ComboBoxRating" Width="80" Height="32" SelectedIndex="4" VerticalContentAlignment="Center">
+                                        <ComboBoxItem Content="1"/>
+                                        <ComboBoxItem Content="2"/>
+                                        <ComboBoxItem Content="3"/>
+                                        <ComboBoxItem Content="4"/>
+                                        <ComboBoxItem Content="5"/>
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <TextBox x:Name="TxtBoxReviewComment" Tag="Напишите ваши впечатления о товаре..."
+                                        Style="{StaticResource PlaceholderTextBoxStyle}" Height="65" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+                                <Button x:Name="BtnSendReview" Content="Отправить отзыв" Width="170" Height="38"
+                                    HorizontalAlignment="Left" Style="{StaticResource RoundedButtonStyle}"
+                                    Click="BtnSendReview_Click"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Список отзывов -->
+                        <ListBox x:Name="ListBoxReview" Background="Transparent" BorderThickness="0"
+                                HorizontalContentAlignment="Stretch" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#F5F5F7" CornerRadius="12" Padding="14" Margin="0,0,0,8">
+                                        <Grid Background="Transparent">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+
+                                            <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="0,0,0,6">
+                                                <TextBlock Text="{Binding User.Name}" FontSize="14" FontWeight="Bold" Foreground="#1A1A1A"/>
+                                                <TextBlock Text="{Binding Date, StringFormat=dd.MM.yyyy}" FontSize="13" Foreground="#888888" Margin="10,0,0,0"/>
+                                            </StackPanel>
+
+                                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Rating, StringFormat={}★ {0}}"
+                                                    Foreground="#FFBA00" FontWeight="Bold" FontSize="14"/>
+
+                                            <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding Comment}"
+                                                    FontSize="14" Foreground="#333333" TextWrapping="Wrap"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+
+                        <TextBlock x:Name="TxtBlockNoReviews" Text="На этот товар пока нет отзывов"
+                                FontSize="14" Foreground="#888888" Visibility="Collapsed"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
 </Page>

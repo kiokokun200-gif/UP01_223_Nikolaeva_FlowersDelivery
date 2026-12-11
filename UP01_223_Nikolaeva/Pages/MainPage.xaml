@@ -5,56 +5,166 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:UP01_223_Nikolaeva.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="Каталог товаров">
+      d:DesignHeight="600" d:DesignWidth="1050"
+      Title="Каталог товаров" Loaded="Page_Loaded">
 
-    <Grid  >
+    <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
-       
 
-        <StackPanel Orientation="Horizontal" Grid.Column="0">
-            <TextBlock Text="⌕" FontSize="20" Margin="10 10"/>
-            <Grid>
-                <TextBox x:Name="TxtBoxSearch" Width="200" Margin="10 10" TextChanged="TxtBoxSearch_TextChanged" Padding="3"/>
-                <TextBlock x:Name="SearchPlaceHolder" Text="Найти товары" Margin="20 16" Foreground="Gray" MouseLeftButtonUp="SearchPlaceHolder_MouseLeftButtonUp"/>
-                
-            </Grid>
-            <ComboBox x:Name="ComboBoxSort" Width="150" Height="30" SelectedIndex="0" Foreground="Black" SelectionChanged="ComboBoxSort_SelectionChanged"/>
-            <ComboBox x:Name="ComboBoxFiltr" Margin="10 0" Width="150" Height="30" SelectedIndex="0" SelectionChanged="ComboBoxFiltr_SelectionChanged"/>
-            
+        <!-- ЛЕВАЯ ЧАСТЬ ШАПКИ: Поиск, сортировка, фильтрация -->
+        <StackPanel Orientation="Horizontal" Grid.Column="0" VerticalAlignment="Center" Margin="10,10,0,10">
+            <!-- Поле поиска в белой капсуле -->
+            <Border Background="White" CornerRadius="12" Height="36" Margin="5,0,10,0" Padding="10,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="⌕" FontSize="18" Foreground="#FF7B8E" VerticalAlignment="Center" Margin="0,0,6,2"/>
+                    <Grid Background="Transparent">
+                        <TextBox x:Name="TxtBoxSearch" Width="200" BorderThickness="0" Background="Transparent"
+                                 VerticalContentAlignment="Center" FontSize="14"
+                                 TextChanged="TxtBoxSearch_TextChanged"/>
+                        <TextBlock x:Name="SearchPlaceHolder" Text="Найти товары" Foreground="Gray" FontSize="14"
+                                   VerticalAlignment="Center" Margin="3,0,0,0"
+                                   MouseLeftButtonUp="SearchPlaceHolder_MouseLeftButtonUp"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <ComboBox x:Name="ComboBoxSort" Width="160" Height="36" SelectedIndex="0" Foreground="Black"
+                      VerticalContentAlignment="Center" Padding="10,0"
+                      SelectionChanged="ComboBoxSort_SelectionChanged"/>
+
+            <ComboBox x:Name="ComboBoxFiltr" Margin="10,0" Width="160" Height="36" SelectedIndex="0" Foreground="Black"
+                      VerticalContentAlignment="Center" Padding="10,0"
+                      SelectionChanged="ComboBoxFiltr_SelectionChanged"/>
         </StackPanel>
 
+        <!-- ПРАВАЯ ЧАСТЬ ШАПКИ: Выбор адреса доставки и Popup -->
+        <Grid Grid.Column="1" Background="Transparent" VerticalAlignment="Center" Margin="0,10,15,10">
+            <Button x:Name="BtnLocation" Click="BtnLocation_Click" Background="White" Foreground="#1A1A1A"
+            Height="36" Padding="14,0" Cursor="Hand" BorderThickness="0">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="18"/>
+                    </Style>
+                </Button.Resources>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Data="M12,2C8.13,2 5,5.13 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9C19,5.13 15.87,2 12,2M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5Z"
+                  Fill="#FFFF7B8E" Width="13" Height="15" Stretch="Uniform" Margin="0,0,7,0"/>
+                    <TextBlock x:Name="TxtBlockAddress" Text="Укажите адрес" FontWeight="Bold" FontSize="13"/>
+                </StackPanel>
+            </Button>
 
-        <ListBox Grid.Row="1" d:ItemsSource="{d:SampleData ItemCount=5}" x:Name="ListBoxGoods" Grid.ColumnSpan="2" ScrollViewer.HorizontalScrollBarVisibility="Disabled" MouseDoubleClick="ListBoxGoods_MouseDoubleClick">
+            <!-- Всплывающее окно с подсказкой (показывается, только если адрес ещё не выбран) -->
+            <Popup x:Name="PopupAddress"
+           PlacementTarget="{Binding ElementName=BtnLocation}"
+           Placement="Bottom"
+           HorizontalOffset="-150"
+           VerticalOffset="6"
+           AllowsTransparency="True"
+           StaysOpen="False"
+           PopupAnimation="Fade">
+                <Border Background="White" CornerRadius="18" Padding="20" Margin="12" Width="330">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="18" ShadowDepth="4" Direction="270" Opacity="0.15" Color="Black"/>
+                    </Border.Effect>
+
+                    <Grid Background="Transparent">
+                        <StackPanel>
+                            <TextBlock Text="Где вы находитесь?" FontSize="17" FontWeight="Bold" Foreground="#1A1A1A" Margin="0,0,24,0"/>
+                            <TextBlock Text="Укажите адрес доставки, чтобы мы показали букеты и подарки, которые точно есть в наличии рядом с вами"
+                               FontSize="13" Foreground="#555555" TextWrapping="Wrap" Margin="0,6,0,16"/>
+
+                            <Button Content="Указать адрес" Click="BtnSpecifyAddress_Click"
+                            HorizontalAlignment="Left" Padding="24,0" Height="38"
+                            Background="#FFFF7B8E" Foreground="White" FontWeight="Bold" Cursor="Hand">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="10"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                        </StackPanel>
+
+                        <Button Content="✕" Click="BtnClosePopup_Click"
+                        HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Background="Transparent" Foreground="#555555" Height="24" Width="24" Cursor="Hand"/>
+                    </Grid>
+                </Border>
+            </Popup>
+        </Grid>
+
+
+        <!-- СПИСОК ТОВАРОВ -->
+        <ListBox Grid.Row="1" Grid.ColumnSpan="2"
+                 x:Name="ListBoxGoods"
+                 d:ItemsSource="{d:SampleData ItemCount=5}"
+                 Background="Transparent"
+                 BorderThickness="0"
+                 Padding="10,0,10,15"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 MouseDoubleClick="ListBoxGoods_MouseDoubleClick">
+
+            <!-- Убираем стандартную синюю рамку выделения у карточки -->
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Padding" Value="0"/>
+                    <Setter Property="Margin" Value="8"/>
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ListBoxItem">
+                                <ContentPresenter/>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </ListBox.ItemContainerStyle>
+
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <Grid Margin="10" Width="180" Height="220">
+                    <!-- Белая карточка товара -->
+                    <Border x:Name="CardBorder" Background="White" CornerRadius="16" Width="200" Height="250" Padding="12" Cursor="Hand">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="12" ShadowDepth="2" Direction="270" Opacity="0.08" Color="Black"/>
+                        </Border.Effect>
+
+                        <Grid Background="Transparent">
                             <Grid.RowDefinitions>
-                            <RowDefinition Height="140"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
+                                <RowDefinition Height="140"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
 
-                            <Image Grid.Row="0" Source="{Binding ImagePath}" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                            <!-- Скругленная рамка под фото -->
+                            <Border Grid.Row="0" Background="#FFF9FA" CornerRadius="12" ClipToBounds="True" Margin="0,0,0,6">
+                                <Image Source="{Binding ImagePath}" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            </Border>
 
-                            <TextBlock Grid.Row="1" Text="{Binding Price, StringFormat={}{0} ₽}" FontSize="18" FontWeight="Bold" Margin="0,5,0,2"/>
+                            <TextBlock Grid.Row="1" Text="{Binding Price, StringFormat={}{0} ₽}" FontSize="18" FontWeight="Bold" Foreground="#1A1A1A" Margin="0,2,0,2"/>
 
-                            <TextBlock Grid.Row="2" Text="{Binding Name}" FontSize="13" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" Margin="0,0,0,5"/>
+                            <TextBlock Grid.Row="2" Text="{Binding Name}" FontSize="13" Foreground="#333333" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" Margin="0,0,0,4"/>
 
                             <StackPanel Grid.Row="3" Orientation="Horizontal" VerticalAlignment="Bottom">
                                 <TextBlock Text="{Binding Rating, StringFormat={}★ {0:0.#}}" Foreground="#FFBA00" FontWeight="Bold" FontSize="12"/>
                                 <TextBlock Text="{Binding ReviewCount, StringFormat={}{0} отзывов}" Margin="6,0,0,0" Foreground="#FF929292" FontSize="12"/>
                             </StackPanel>
                         </Grid>
+                    </Border>
+
+                    <!-- Плавная подсветка карточки при наведении мыши -->
+                    <DataTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="CardBorder" Property="Background" Value="#FFFFF5F7"/>
+                        </Trigger>
+                    </DataTemplate.Triggers>
                 </DataTemplate>
             </ListBox.ItemTemplate>
 
@@ -64,7 +174,5 @@
                 </ItemsPanelTemplate>
             </ListBox.ItemsPanel>
         </ListBox>
-
-        
     </Grid>
 </Page>

@@ -23,6 +23,7 @@ namespace UP01_223_Nikolaeva.Pages
     public partial class MainPage : Page
     {
         private List<Good> goods;
+        private List<GoodAvailableAddress> _availableAddresses;
         private List<string> sort = new List<string> ();
         private List<string> goodCategories;
         private string search = "";
@@ -31,17 +32,74 @@ namespace UP01_223_Nikolaeva.Pages
         public MainPage()
         {
             InitializeComponent();
-            LoadGoods();
             LoadData();
+            LoadSortData();
             
             
         }
-        private void LoadGoods()
+        private void Page_Loaded(object sender, RoutedEventArgs e)
+        {
+            UpdateAddressUI();
+
+            if (UserData.SelectedAddress == null)
+            {
+                PopupAddress.IsOpen = true;
+            }
+        }
+
+        private void BtnLocation_Click(object sender, RoutedEventArgs e)
+        {
+            if (UserData.SelectedAddress == null)
+            {
+                PopupAddress.IsOpen = !PopupAddress.IsOpen;
+            }
+            else
+            {
+                OpenAddressWindow();
+            }
+        }
+
+        private void BtnSpecifyAddress_Click(object sender, RoutedEventArgs e)
+        {
+            PopupAddress.IsOpen = false;
+            OpenAddressWindow();
+        }
+        private void BtnClosePopup_Click(object sender, RoutedEventArgs e)
+        {
+            PopupAddress.IsOpen = false;
+        }
+
+        private void OpenAddressWindow()
+        {
+            WindowAddAddress window = new WindowAddAddress();
+            if (window.ShowDialog() == true)
+            {
+                UpdateAddressUI();
+                SearchSortFilrt();
+            }
+        }
+
+        private void UpdateAddressUI()
+        {
+            if (UserData.SelectedAddress == null)
+            {
+                TxtBlockAddress.Text = "Укажите адрес";
+            }
+            else
+            {
+                TxtBlockAddress.Text = $"{UserData.SelectedAddress.City}, {UserData.SelectedAddress.Street}, {UserData.SelectedAddress.House}";
+            }
+        }
+
+        private void LoadData()
         {
             goods = Core.context.Good.ToList();
-            ListBoxGoods.ItemsSource = goods;
+            _availableAddresses = Core.context.GoodAvailableAddress.ToList();
+            SearchSortFilrt();
+
+           
         }
-        private void LoadData()
+        private void LoadSortData()
         {
             
             sort.Add("Сначала лучшие");
@@ -49,9 +107,10 @@ namespace UP01_223_Nikolaeva.Pages
             sort.Add("Сначала дороже");
             ComboBoxSort.ItemsSource = sort;
             goodCategories = Core.context.GoodCategory.Select(u => u.Name).ToList();
-            goodCategories.Insert(0, "Все");
+            goodCategories.Insert(0, "Все категории");
             ComboBoxFiltr.ItemsSource = goodCategories;
 
+            TxtBlockAddress.Text = UserData.FullAddressDisplay;
 
         }
 
@@ -84,12 +143,24 @@ namespace UP01_223_Nikolaeva.Pages
 
         private void SearchSortFilrt()
         {
+            if (goods == null || ListBoxGoods == null) return;
+
             var result = goods;
-            if (search.Length > 0)
+
+            if (UserData.SelectedAddress != null && _availableAddresses != null)
+            {
+                var availableIds = _availableAddresses
+                    .Where(a => a.AddressID == UserData.SelectedAddress.ID && a.Quantity > 0)
+                    .Select(a => a.GoodID)
+                    .ToList();
+
+                result = result.Where(g => availableIds.Contains(g.ID)).ToList();
+            }
+            if (!string.IsNullOrEmpty(search))
             {
                 result = result.Where(s => s.Name.ToLower().Contains(search.ToLower())).ToList();
             }
-            if(selectefFiltr != "Все")
+            if(selectefFiltr != "Все категории")
             {
                 result = result.Where(s => s.GoodCategory.Name ==  selectefFiltr).ToList();
             }
@@ -117,8 +188,16 @@ namespace UP01_223_Nikolaeva.Pages
 
         private void ListBoxGoods_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            Good good = (Good)sender;
+            Good good = ListBoxGoods.SelectedItem as Good;
+            if (good != null)
+            {
+                NavigationService.Navigate(new ProductPage(good));
+            }
 
         }
+        
+
+        
+
     }
 }

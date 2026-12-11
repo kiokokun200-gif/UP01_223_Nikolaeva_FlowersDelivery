@@ -6,93 +6,78 @@
       xmlns:local="clr-namespace:UP01_223_Nikolaeva.Pages"
       xmlns:wf="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
+      d:DesignHeight="550" d:DesignWidth="800"
       Title="Авторизация">
 
-    <Grid >
-        <TabControl>
-            <TabItem Header="Вход">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
 
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-                    <StackPanel Orientation="Horizontal" x:Name="StackLogin">
-                        <StackPanel Grid.Column="0" Grid.Row="0">
-                            <Label Content="Логин:" x:Name="LabelLogin" />
-                            <Label Content="Пароль:" x:Name="LabelPass"/>
-                        
+
+    <Grid Background="#FFFFD8D8">
+        <Border Background="White" CornerRadius="20" Padding="30,24"
+                Width="400" VerticalAlignment="Center" HorizontalAlignment="Center"
+                Effect="{StaticResource CardShadowEffect}">
+
+            <TabControl Background="Transparent" BorderThickness="0">
+                <TabItem Header="Вход" Style="{StaticResource AuthTabItemStyle}">
+                    <StackPanel Margin="0,18,0,0">
+                        <StackPanel x:Name="StackLogin">
+                            <TextBlock Text="Логин" FontSize="13" Foreground="#666666" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtBoxLogin" Style="{StaticResource AuthInputStyle}" Margin="0,0,0,14" ToolTip="Введите логин"/>
+
+                            <TextBlock Text="Пароль" FontSize="13" Foreground="#666666" Margin="0,0,0,4"/>
+                            <PasswordBox x:Name="PassPassword" Style="{StaticResource AuthPasswordStyle}" Margin="0,0,0,22" ToolTip="Введите пароль"/>
                         </StackPanel>
-                        <StackPanel Grid.Column="1" HorizontalAlignment="Left" >
-                            <TextBox x:Name="TxtBoxLogin" Width="200" Margin="0 3 0 10" ToolTip="Введите логин"/>
-                            <PasswordBox x:Name="PassPassword" Width="200" ToolTip="Введите пароль"/>
+
+                        <StackPanel x:Name="StackCaptcha" Visibility="Collapsed" HorizontalAlignment="Center" Margin="0,0,0,10">
+                            <TextBlock Text="Введите капчу" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                            <TextBlock x:Name="TxtBoxCaptcha" HorizontalAlignment="Center"
+                                       Foreground="Red" FontSize="20" FontStyle="Italic" FontWeight="Heavy" Margin="10" FontStretch="ExtraCondensed" Background="{x:Null}" RenderTransformOrigin="0.5,0.5">
+                                <TextBlock.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform/>
+                                        <SkewTransform/>
+                                        <RotateTransform Angle="5"/>
+                                        <TranslateTransform/>
+                                    </TransformGroup>
+                                </TextBlock.RenderTransform>
+                            </TextBlock>
+
+                            <TextBox x:Name="TxtBoxCaptchaInput" Width="220" Height="34" Margin="0,6,0,12" VerticalContentAlignment="Center" Padding="8,0"
+                                     CommandManager.PreviewExecuted="TxtBoxCaptchaInput_PreviewExecuted"/>
+                            <Button x:Name="BtnSubmitCaptcha" Content="Подтвердить" Click="BtnSubmitCaptcha_Click"
+                                    Height="38" Width="220" Style="{StaticResource RoundedButtonStyle}"/>
                         </StackPanel>
+
+                        <Button x:Name="BtnLogin" Content="Войти" Height="42" FontSize="15"
+                                Style="{StaticResource RoundedButtonStyle}" Click="BtnLogin_Click"/>
                     </StackPanel>
+                </TabItem>
 
-                    <StackPanel x:Name="StackCaptcha" Visibility="Collapsed">
-                        <TextBlock Text="Введите капчу" Margin="10"/>
-                        <TextBlock x:Name="TxtBoxCaptcha" Grid.ColumnSpan="2" Grid.RowSpan="2"
-                                  Foreground="Red" FontStyle="Italic" FontWeight="Heavy" Margin="10" FontStretch="ExtraCondensed" Background="{x:Null}" RenderTransformOrigin="0.5,0.5" >
-                            <TextBlock.RenderTransform>
-                                <TransformGroup>
-                                    <ScaleTransform/>
-                                    <SkewTransform/>
-                                    <RotateTransform Angle="5"/>
-                                    <TranslateTransform/>
-                                </TransformGroup>
-                            </TextBlock.RenderTransform>
-                        </TextBlock>
+                <TabItem Header="Регистрация" Style="{StaticResource AuthTabItemStyle}">
+                    <StackPanel Margin="0,16,0,0">
+                        <TextBlock Text="Имя" FontSize="13" Foreground="#666666" Margin="0,0,0,3"/>
+                        <TextBox x:Name="TxtBoxRegName" Style="{StaticResource AuthInputStyle}" Margin="0,0,0,10" ToolTip="Введите имя"/>
 
-                        <TextBox x:Name="TxtBoxCaptchaInput" Width="200" Height="30" Margin="10" CommandManager.PreviewExecuted="TxtBoxCaptchaInput_PreviewExecuted"/>
-                        <Button x:Name="BtnSubmitCaptcha" Content="Подтвердить" Click="BtnSubmitCaptcha_Click" Margin="10 0"/>
-                    </StackPanel>
+                        <TextBlock Text="Логин" FontSize="13" Foreground="#666666" Margin="0,0,0,3"/>
+                        <TextBox x:Name="TxtBoxRegLogin" Style="{StaticResource AuthInputStyle}" Margin="0,0,0,10" ToolTip="Придумайте логин"/>
 
-                    <Button x:Name="BtnLogin" Content="Войти" Grid.ColumnSpan="2" Grid.Row="1" Width="100" Height="30" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10" Click="BtnLogin_Click"/>
+                        <TextBlock Text="Email" FontSize="13" Foreground="#666666" Margin="0,0,0,3"/>
+                        <TextBox x:Name="TxtBoxRegEmail" Style="{StaticResource AuthInputStyle}" Margin="0,0,0,10" ToolTip="Введите email"/>
 
-                </Grid>
-            </TabItem>
-
-            <TabItem Header="Регистрация">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-
-                    <StackPanel Grid.Column="0" Grid.Row="0">
-                        <Label Content="Имя:"  />
-                        <Label Content="Логин:"  />
-                        <Label Content="Email: "/>
-                        <Label Content="Номер:" />
-                        <Label Content="Пароль:" />
-                        
-
-                    </StackPanel>
-
-                    <StackPanel Grid.Column="1" HorizontalAlignment="Left" Grid.Row="0">
-                        <TextBox x:Name="TxtBoxRegName" Margin="0 3 0 5" Width="200" ToolTip="Введите имя"/>
-                        <TextBox x:Name="TxtBoxRegLogin" Margin="0 3 0 5" Width="200" ToolTip="Придумайте логин"/>
-                        <TextBox x:Name="TxtBoxRegEmail" Margin="0 0 0 7" Width="200" ToolTip="Введите email"/>
-           
-
-                        <WindowsFormsHost Width="200" Height="20" Margin="0 0 0 5" ToolTip="Введите номер телефона">
-                            <wf:MaskedTextBox x:Name="TxtBoxRegPhone" Mask="+0(000)000-00-00" Width="200" Height="20"/>
+                        <TextBlock Text="Номер телефона" FontSize="13" Foreground="#666666" Margin="0,0,0,3"/>
+                        <WindowsFormsHost Height="32" Margin="0,0,0,10" ToolTip="Введите номер телефона">
+                            <wf:MaskedTextBox x:Name="TxtBoxRegPhone" Mask="+0(000)000-00-00" Font="Cambria, 11pt"/>
                         </WindowsFormsHost>
-                        <PasswordBox x:Name="PassRegPassword" Margin="0 0 0 10" Width="200" ToolTip="Введите пароль"/>
-                    </StackPanel>
-                    <Button x:Name="BtnRegister" Content="Зарегистрироваться" Grid.ColumnSpan="2" Grid.Row="1" Width="120" Height="30" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10" Click="BtnRegister_Click"/>
 
-                </Grid>
-            </TabItem>
-        </TabControl>
+                        <TextBlock Text="Пароль" FontSize="13" Foreground="#666666" Margin="0,0,0,3"/>
+                        <PasswordBox x:Name="PassRegPassword" Style="{StaticResource AuthPasswordStyle}" Margin="0,0,0,20" ToolTip="Введите пароль"/>
+
+                        <Button x:Name="BtnRegister" Content="Зарегистрироваться" Height="42" FontSize="15"
+                                Style="{StaticResource RoundedButtonStyle}" Click="BtnRegister_Click"/>
+                    </StackPanel>
+                </TabItem>
+            </TabControl>
+        </Border>
     </Grid>
+
+
 </Page>

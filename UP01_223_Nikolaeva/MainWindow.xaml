@@ -8,9 +8,9 @@
         Title="MainWindow" Height="450" Width="800"
         Closing="Window_Closing"
         Icon="/res/logo.png">
-    <Grid>
+    <Grid Background="#FFFFD8D8">
         <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"
-               Source="/Pages/AuthPage.xaml" Margin="0,40,0,0"/>
+               Source="/Pages/MainPage.xaml" Margin="0,40,0,0"/>
         <StackPanel x:Name="TopRightPanel"
                     Orientation="Horizontal"
                     HorizontalAlignment="Right"

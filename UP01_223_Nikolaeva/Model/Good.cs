@@ -18,6 +18,7 @@ namespace UP01_223_Nikolaeva.Model
         public Good()
         {
             this.GoodAvailableAddress = new HashSet<GoodAvailableAddress>();
+            this.GoodInCart = new HashSet<GoodInCart>();
             this.OrderGood = new HashSet<OrderGood>();
             this.Review = new HashSet<Review>();
         }
@@ -28,10 +29,13 @@ namespace UP01_223_Nikolaeva.Model
         public int CategoryID { get; set; }
         public string ImagePath { get; set; }
         public Nullable<decimal> Rating { get; set; }
+        public string Description { get; set; }
     
         public virtual GoodCategory GoodCategory { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<GoodAvailableAddress> GoodAvailableAddress { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<GoodInCart> GoodInCart { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<OrderGood> OrderGood { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

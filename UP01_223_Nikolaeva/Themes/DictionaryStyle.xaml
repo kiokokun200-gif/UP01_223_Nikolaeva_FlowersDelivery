@@ -65,6 +65,14 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style> >
+    <Style x:Key="SmallActionButtonStyle" TargetType="Button" BasedOn="{StaticResource RoundedButtonStyle}">
+        <Setter Property="Width" Value="32"/>
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Background" Value="#F5F5F7"/>
+        <Setter Property="Foreground" Value="#1A1A1A"/>
     </Style>
 
     <!-- Прозрачная кнопка для крестика закрытия -->
@@ -88,7 +96,7 @@
     <!-- Поле ввода со скруглением и встроенной подсказкой через свойство Tag -->
     <Style x:Key="PlaceholderTextBoxStyle" TargetType="TextBox">
         <Setter Property="Height" Value="44"/>
-        <Setter Property="Padding" Value="14,0"/>
+        <Setter Property="Padding" Value="5,0"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontFamily" Value="Cambria"/>
         <Setter Property="Background" Value="#F5F5F7"/>
@@ -119,6 +127,61 @@
             </Setter.Value>
         </Setter>
     </Style>
+    <Style x:Key="AuthTabItemStyle" TargetType="TabItem">
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="FontFamily" Value="Cambria"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="#888888"/>
+        <Setter Property="Padding" Value="16,10"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabItem">
+                    <Border x:Name="TabBorder" Background="Transparent" BorderThickness="0,0,0,3" BorderBrush="Transparent" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="TabBorder" Property="BorderBrush" Value="#FFFF7B8E"/>
+                            <Setter Property="Foreground" Value="#1A1A1A"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="#FFFF7B8E"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Стиль полей ввода для форм авторизации/регистрации -->
+    <Style x:Key="AuthInputStyle" TargetType="TextBox">
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontFamily" Value="Cambria"/>
+        <Setter Property="Padding" Value="10,0"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Background" Value="#F5F5F7"/>
+        <Setter Property="BorderBrush" Value="#E0E0E5"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    
+    <Style x:Key="WhiteCardBorderStyle" TargetType="Border">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="CornerRadius" Value="20"/>
+        <Setter Property="Padding" Value="24"/>
+        <Setter Property="Effect" Value="{StaticResource CardShadowEffect}"/>
+    </Style>
+    <!-- Стиль полей пароля для форм авторизации/регистрации -->
+    <Style x:Key="AuthPasswordStyle" TargetType="PasswordBox">
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Padding" Value="10,0"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Background" Value="#F5F5F7"/>
+        <Setter Property="BorderBrush" Value="#E0E0E5"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
 
     <!-- Ваши базовые стили -->
     <Style x:Key="TextBoxxx" TargetType="TextBox">
@@ -126,9 +189,9 @@
         <Setter Property="Height" Value="30"/>
     </Style>
 
-    <Style x:Key="PinkGridStyle" TargetType="Grid">
+    <!--<Style x:Key="PinkGridStyle" TargetType="Grid">
         <Setter Property="Background" Value="#FFFFD8D8"/>
-    </Style>
+    </Style>-->
 
     <Style TargetType="Button" BasedOn="{StaticResource RoundedButtonStyle}">
         <Setter Property="Height" Value="30"/>

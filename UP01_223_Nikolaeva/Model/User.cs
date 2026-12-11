@@ -17,6 +17,7 @@ namespace UP01_223_Nikolaeva.Model
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public User()
         {
+            this.Cart = new HashSet<Cart>();
             this.Order = new HashSet<Order>();
             this.Order1 = new HashSet<Order>();
             this.Order2 = new HashSet<Order>();
@@ -32,6 +33,8 @@ namespace UP01_223_Nikolaeva.Model
         public string Login { get; set; }
         public bool IsLightTheme { get; set; }
     
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Cart> Cart { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Order> Order { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

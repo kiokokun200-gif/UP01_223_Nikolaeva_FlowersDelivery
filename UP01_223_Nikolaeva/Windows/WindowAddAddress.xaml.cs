@@ -25,7 +25,32 @@ namespace UP01_223_Nikolaeva.Windows
         public WindowAddAddress()
         {
             InitializeComponent();
-            
+            LoadDate();
+            FillExistingData();
+        }
+        private void FillExistingData()
+        {
+            if (UserData.SelectedAddress != null)
+            {
+                CityComboBox.SelectedItem = UserData.SelectedAddress.City;
+
+                StreetComboBox.SelectedItem = UserData.SelectedAddress.Street;
+
+                var selectedHouse = _addresses.FirstOrDefault(a => a.ID == UserData.SelectedAddress.ID);
+                HouseComboBox.SelectedItem = selectedHouse;
+            }
+
+            if (UserData.DeliveryAddress != null)
+            {
+                if (UserData.DeliveryAddress.Apartment > 0)
+                    ApartmentBox.Text = UserData.DeliveryAddress.Apartment.ToString();
+
+                if (UserData.DeliveryAddress.Floor > 0)
+                    FloorBox.Text = UserData.DeliveryAddress.Floor.ToString();
+
+                if (UserData.DeliveryAddress.Entrance > 0)
+                    EntranceBox.Text = UserData.DeliveryAddress.Entrance.ToString();
+            }
         }
 
         private void LoadDate()
@@ -64,15 +89,62 @@ namespace UP01_223_Nikolaeva.Windows
             HouseComboBox.Text = null;
             HouseComboBox.IsEnabled = false;
 
-            if (StreetComboBox.SelectedItem != null && HouseComboBox.SelectedItem != null)
+            if (StreetComboBox.SelectedItem != null && CityComboBox.SelectedItem != null)
             {
                 string city = CityComboBox.SelectedItem.ToString();
                 string street = StreetComboBox.SelectedItem.ToString();
-                var houses = _addresses.Where(a => a.City == city && a.Street == street).Select(s => s.House).ToList();
+                var houses = _addresses.Where(a => a.City == city && a.Street == street).ToList();
 
                 HouseComboBox.ItemsSource = houses;
-                StreetComboBox.IsEnabled = true;
+                HouseComboBox.IsEnabled = true;
             }
+        }
+
+
+        private void BtnSave_Click(object sender, RoutedEventArgs e)
+        {
+           
+            if(!(HouseComboBox.SelectedItem is  AvailabilityAddress address))
+            {
+                MessageBox.Show("Необходимо выбрать город, улицу и дом");
+                return;
+            }
+            UserData.SelectedAddress = address;
+
+            if (!TryParseOptionalInt(ApartmentBox.Text, "квартиры", out int apt) ||
+        !TryParseOptionalInt(FloorBox.Text, "этажа", out int floor) ||
+        !TryParseOptionalInt(EntranceBox.Text, "подъезда", out int entrance))
+            {
+                return;
+            }
+
+            UserData.DeliveryAddress = new DeliveryAddress
+            {
+                AvailabilityAddressID = address.ID,
+                Apartment = apt,
+                Floor = floor,
+                Entrance = entrance
+            };
+
+            DialogResult = true;
+            Close();
+
+            this.Close();
+
+
+
+        }
+        private bool TryParseOptionalInt(string input, string fieldName, out int result)
+        {
+            result = 0;
+            if (string.IsNullOrWhiteSpace(input))
+                return true; 
+
+            if (int.TryParse(input, out result) && result > 0)
+                return true;
+
+            MessageBox.Show($"Номер {fieldName} должен быть положительным числом.");
+            return false;
         }
     }
 }

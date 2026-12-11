@@ -8,18 +8,61 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="Аккаунт">
 
-    <Grid>
-        
-        <StackPanel Margin="15">
-            <TextBlock Text="{Binding Name}" FontSize="30" Margin="0 0 0 10"/>
-            <TextBlock Text="{Binding Email, StringFormat=Почта: {0}}" Margin="0 0 0 10" FontSize="20"/>
-            <TextBlock Text="{Binding Phone, StringFormat=Номер телефона: {0}}" Margin="0 0 0 10" FontSize="20"/>
+    <Grid Background="#FFFFD8D8">
+        <Border Background="White" CornerRadius="20" Padding="32"
+                Width="460" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="18" ShadowDepth="4" Direction="270" Opacity="0.12" Color="Black"/>
+            </Border.Effect>
 
-            <StackPanel Orientation="Horizontal">
-                <Button Content="Выйти" x:Name="BtnLogOut" Margin="0 0 20 0" Click="BtnLogOut_Click"  FontSize="15"/>
-                <Button Content="Сменить пароль" x:Name="BtnChangePassword"  Click="BtnChangePassword_Click"  FontSize="15"/>
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,20">
+                    <TextBlock Text="{Binding Name}" FontSize="28" FontWeight="Bold" Foreground="#1A1A1A"/>
+
+                    <Border Background="#FFFFE8EC" CornerRadius="10" Padding="10,4" Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding UserRole.Name}" FontSize="12" FontWeight="Bold" Foreground="#FFFF7B8E"/>
+                    </Border>
+                </StackPanel>
+
+                <Border Height="1" Background="#F0F0F5" Margin="0,0,0,18"/>
+
+                <TextBlock Text="Логин" FontSize="13" Foreground="#888888" Margin="0,0,0,2"/>
+                <TextBlock Text="{Binding Login}" FontSize="17" Foreground="#1A1A1A" Margin="0,0,0,14"/>
+
+                <TextBlock Text="Электронная почта" FontSize="13" Foreground="#888888" Margin="0,0,0,2"/>
+                <TextBlock Text="{Binding Email}" FontSize="17" Foreground="#1A1A1A" Margin="0,0,0,14"/>
+
+                <TextBlock Text="Номер телефона" FontSize="13" Foreground="#888888" Margin="0,0,0,2"/>
+                <TextBlock Text="{Binding Phone}" FontSize="17" Foreground="#1A1A1A" Margin="0,0,0,26"/>
+
+                <Grid Background="Transparent">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="0" Content="Сменить пароль" x:Name="BtnChangePassword"
+                            Click="BtnChangePassword_Click" Height="42" FontSize="14" FontWeight="Bold"
+                            Background="#FFFF7B8E" Foreground="White" Cursor="Hand">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="12"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+
+                    <Button Grid.Column="2" Content="Выйти" x:Name="BtnLogOut"
+                            Click="BtnLogOut_Click" Height="42" FontSize="14" FontWeight="Bold"
+                            Background="#F5F5F7" Foreground="#1A1A1A" Cursor="Hand">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="12"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </Grid>
             </StackPanel>
-            
-        </StackPanel>
+        </Border>
     </Grid>
 </Page>

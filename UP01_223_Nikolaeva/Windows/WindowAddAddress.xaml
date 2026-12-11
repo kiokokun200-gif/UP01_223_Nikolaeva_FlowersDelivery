@@ -12,9 +12,7 @@
             <!-- Шапка окна -->
             <Grid Margin="0,0,0,20">
                 <TextBlock Text="Укажите адрес доставки" FontSize="22" FontWeight="Bold" Foreground="#1A1A1A"/>
-                <Button Content="✕" Click="Close_Click"
-                        HorizontalAlignment="Right" VerticalAlignment="Center"
-                        Style="{StaticResource CloseIconButtonStyle}"/>
+                
             </Grid>
 
             <!-- Выбор города, улицы и дома из таблицы AvailabilityAddress -->
@@ -55,13 +53,13 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <TextBox x:Name="ApartmentBox" Grid.Column="0" Tag="Кв./офис" Style="{StaticResource PlaceholderTextBoxStyle}"/>
+                <TextBox x:Name="ApartmentBox" Grid.Column="0" Tag="Кв./офис"  Style="{StaticResource PlaceholderTextBoxStyle}"/>
                 <TextBox x:Name="FloorBox"     Grid.Column="2" Tag="Этаж"      Style="{StaticResource PlaceholderTextBoxStyle}"/>
                 <TextBox x:Name="EntranceBox"  Grid.Column="4" Tag="Подъезд"   Style="{StaticResource PlaceholderTextBoxStyle}"/>
             </Grid>
 
             <!-- Кнопка сохранения -->
-            <Button Content="Сохранить" Click="Save_Click" Height="48" FontSize="15"
+            <Button x:Name="BtnSave" Content="Сохранить"  Height="48" FontSize="15" Click="BtnSave_Click"
                     Style="{StaticResource RoundedButtonStyle}"/>
         </StackPanel>
     </Border>
