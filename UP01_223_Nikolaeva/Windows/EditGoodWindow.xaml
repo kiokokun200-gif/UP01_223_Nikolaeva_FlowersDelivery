@@ -5,49 +5,81 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:UP01_223_Nikolaeva.Windows"
         mc:Ignorable="d"
-        Title="EditGoodWindow" Height="350" Width="600">
-    <Grid>
+        Title="EditGoodWindow" Height="450" Width="900">
+    <Grid Margin="25" VerticalAlignment="Center" HorizontalAlignment="Center" Width="850">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="320"/>
+            <ColumnDefinition Width="25"/>
             <ColumnDefinition Width="*"/>
-            
-            
         </Grid.ColumnDefinitions>
 
-        <Image Grid.Column="0" Source="{Binding ImagePath}" Width="250"/>
+        <!-- ЛЕВАЯ КОЛОНКА: Изображение товара -->
+        <Border Grid.Column="0" Style="{StaticResource WhiteCardBorderStyle}" VerticalAlignment="Top">
+            <StackPanel>
+                <Border Background="#FFF9FA" CornerRadius="14" Height="270" Width="270" ClipToBounds="True" Margin="0,0,0,16">
+                    <Image x:Name="ImageGood" Source="{Binding ImagePath}" Stretch="Uniform"/>
+                </Border>
 
+                <Button x:Name="BtnChangeImage" Content="Изменить изображение" Height="40"
+                        Background="#F5F5F7" Foreground="#1A1A1A"
+                        Style="{StaticResource RoundedButtonStyle}" Click="BtnChangeImage_Click"/>
+            </StackPanel>
+        </Border>
 
-        <StackPanel Grid.Column="1">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="auto"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
+        <!-- ПРАВАЯ КОЛОНКА: Поля товара -->
+        <Border Grid.Column="2" Style="{StaticResource WhiteCardBorderStyle}" VerticalAlignment="Top">
+            <StackPanel>
+                <Grid Background="Transparent" Margin="0,0,0,16">
+                    <TextBlock x:Name="TxtBlockHeader" Text="Новый товар" FontSize="22" FontWeight="Bold" Foreground="#1A1A1A"/>
+                    <TextBlock x:Name="TxtBlockID" Text="{Binding ID, StringFormat=ID: {0}}" FontSize="14" Foreground="#888888"
+                               HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                </Grid>
 
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
+                <!-- Наименование -->
+                <TextBlock Text="Наименование товара" FontSize="13" Foreground="#666666" Margin="0,0,0,4"/>
+                <TextBox x:Name="TxtBoxName" Text="{Binding Name}" Style="{StaticResource AuthInputStyle}" Margin="0,0,0,12"/>
 
-                <StackPanel Grid.Column="0" >
-                    <TextBlock Text="Название: " Margin="10 10 0 10"/>
-                    <TextBlock Text="Цена: " Margin="10 0"/>
-                    <TextBlock Text="Путь к изображению" Margin="10 10"/>
-                    <TextBlock Text="Категория: " Margin="10 0"/>
-                </StackPanel>
+                <!-- Категория и Цена в одну строку -->
+                <Grid Background="Transparent" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.5*"/>
+                        <ColumnDefinition Width="14"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
 
-                <StackPanel Grid.Column="1" HorizontalAlignment="Left">
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Категория" FontSize="13" Foreground="#666666" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="ComboCategory" Height="36" FontSize="14"
+                                  SelectedValue="{Binding CategoryID}" SelectedValuePath="ID" DisplayMemberPath="Name"
+                                  VerticalContentAlignment="Center" Padding="10,0"/>
+                    </StackPanel>
 
-                    <TextBox x:Name="TxtBoxName" Text="{Binding Name}" Width="200" Margin="0 7"/>
-                    <TextBox x:Name="TxtBoxPrice" Text="{Binding Price}" Width="200" Margin="0 0 0 10"/>
-                    <TextBox x:Name="TxtBoxImage" Text="{Binding ImagePath}" Width="200" Margin="0 0 0 7"/>
-                    <ComboBox x:Name="ComboBoxCategory" Width="200"/>
-                </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Цена (₽)" FontSize="13" Foreground="#666666" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtBoxPrice" Text="{Binding Price}" Style="{StaticResource AuthInputStyle}"/>
+                    </StackPanel>
+                </Grid>
 
-                <Button x:Name="BtnSave" Grid.Row="1" Grid.ColumnSpan="2" Content="Сохранить" Margin="10" Width="150" HorizontalAlignment="Left" Click="BtnSave_Click"/>
-                
-            </Grid>
-            
-        </StackPanel>
+                <!-- Описание -->
+                <TextBlock Text="Описание (необязательно)" FontSize="13" Foreground="#666666" Margin="0,0,0,4"/>
+                <TextBox x:Name="TxtBoxDescription" Text="{Binding Description}" Style="{StaticResource MultilineInputStyle}" Margin="0,0,0,22"/>
+
+                <!-- Кнопки Сохранить / Удалить -->
+                <Grid Background="Transparent">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="BtnSave" Grid.Column="0" Content="Сохранить" Height="42" FontSize="15"
+                            Style="{StaticResource RoundedButtonStyle}" Click="BtnSave_Click"/>
+
+                    <Button x:Name="BtnDelete" Grid.Column="2" Content="Удалить" Height="42" FontSize="15"
+                            Background="#F5F5F7" Foreground="#E53935"
+                            Style="{StaticResource RoundedButtonStyle}" Click="BtnDelete_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
     </Grid>
 </Window>

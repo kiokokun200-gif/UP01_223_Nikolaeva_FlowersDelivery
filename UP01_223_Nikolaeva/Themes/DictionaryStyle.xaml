@@ -41,6 +41,7 @@
             </Setter.Value>
         </Setter>
     </Style>
+    
 
     <!-- Кнопка-капсула для шапки (выбор адреса) -->
     <Style x:Key="PillButtonStyle" TargetType="Button" BasedOn="{StaticResource RoundedButtonStyle}">
@@ -73,6 +74,15 @@
         <Setter Property="Padding" Value="0"/>
         <Setter Property="Background" Value="#F5F5F7"/>
         <Setter Property="Foreground" Value="#1A1A1A"/>
+    </Style>
+
+    <Style x:Key="MultilineInputStyle" TargetType="TextBox" BasedOn="{StaticResource AuthInputStyle}">
+        <Setter Property="Height" Value="80"/>
+        <Setter Property="Padding" Value="10,8"/>
+        <Setter Property="VerticalContentAlignment" Value="Top"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="AcceptsReturn" Value="True"/>
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
     </Style>
 
     <!-- Прозрачная кнопка для крестика закрытия -->
