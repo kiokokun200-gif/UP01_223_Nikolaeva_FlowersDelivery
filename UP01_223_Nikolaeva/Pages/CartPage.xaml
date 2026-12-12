@@ -62,7 +62,7 @@
                             <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
                                 <TextBlock Text="Адрес доставки не указан" FontSize="15" FontWeight="Bold" Foreground="#FFFF7B8E"/>
                                 <TextBlock Text="Содержимое и доступность товаров могут измениться после указания адреса"
-                                       FontSize="13" Foreground="#666666" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                       FontSize="13" Foreground="#777777" TextWrapping="Wrap" Margin="0,2,0,0"/>
                             </StackPanel>
 
                             <Button Grid.Column="1" Content="Указать адрес" Padding="16,0" Height="36"
